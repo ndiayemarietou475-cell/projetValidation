@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>formulaire</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <form id="form">
+        <input type="text" id="email" placeholder="Email" required><br><br>
+        <input type="text" id="telephone" placeholder="Téléphone" required><br><br>
+        <input type="password" id="password" placeholder="Mot de passe" required><br><br>
+        
+        <button class="submit-button" type="submit">Envoyer</button>
+    </form>
+    <p id="message"></p>
+    <script>
+        function Verifier() {
+            let email = document.getElementById("email").value;
+            let telephone = document.getElementById("telephone").value;
+            let password = document.getElementById("password").value;
+            
+            // Validation email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                message.innerText = "Email invalide.";
+                message.style.color = "red";
+                return false;
+            }
+            
+            // Validation téléphone
+            if (telephone.length < 9) {
+                message.innerText = "Le numéro de téléphone doit contenir au moins 9 chiffres.";
+                message.style.color = "red";
+                return false;
+            }
+            
+            // Validation mot de passe
+            if (password.length < 6) {
+                message.innerText = "Le mot de passe doit contenir au moins 6 caractères.";
+                message.style.color = "red";
+                return false;
+            }
+            
+            message.innerText = "Données valides";
+            message.style.color = "green";
+            return true;
+        }
+        
+        document.getElementById("form").addEventListener("submit", function(event){
+            event.preventDefault();
+            Verifier();
+        });
+    </script>
+</body>
+</html> 
+
